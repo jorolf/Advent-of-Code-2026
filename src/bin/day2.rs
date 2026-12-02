@@ -24,21 +24,7 @@ fn main() -> anyhow::Result<()> {
 
     println!("last_wp = {last_wp}, final_dist = {final_dist}");
 
-    let (r, o, y, g, b, v) = program.chars().fold((0, 0, 0, 0, 0, 0), |(r, o, y, g, b, v), next| {
-        match next {
-            'r' => (r + 1, o, y, g, b, v),
-            'o' => (r, o + 1, y, g, b, v),
-            'y' => (r, o, y + 1, g, b, v),
-            'g' => (r, o, y, g + 1, b, v),
-            'b' => (r, o, y, g, b + 1, v),
-            'v' => (r, o, y, g, b, v + 1),
-            _ => panic!("Unexpected character {next:?}"),
-        }
-    });
-
-    println!("r = {r}, o = {o}, y = {y}, g = {g}, b = {b}, v = {v}");
-
-    let mut max_dist = (r + o + y + g + b + v) * 6 - 5;
+    let max_dist = program.chars().count() * 6 - 5;
 
     println!("max_dist = {max_dist}");
 
