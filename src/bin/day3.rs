@@ -40,7 +40,7 @@ impl Grid {
         let mut found = 0;
 
         for size in 1..max_size {
-            if self.get(x+size, y) && self.get(x, y+size) && self.get(x+size, y+size) {
+            if self.get(x + size, y) && self.get(x, y + size) && self.get(x + size, y + size) {
                 found += 1;
             }
         }
@@ -55,12 +55,13 @@ impl Grid {
 
         for size in 1..max_size {
             for rotation in 0..size {
-                if self.get(x+rotation, y)
-                    && self.get(x+size, y+rotation)
-                    && self.get(x+size-rotation, y+size)
-                    && self.get(x, y+size-rotation) {
-                        found += 1;
-                    }
+                if self.get(x + rotation, y)
+                    && self.get(x + size, y + rotation)
+                    && self.get(x + size - rotation, y + size)
+                    && self.get(x, y + size - rotation)
+                {
+                    found += 1;
+                }
             }
         }
 
@@ -95,9 +96,11 @@ impl Grid {
 fn main() -> anyhow::Result<()> {
     let input: Grid = read_input("day3")?.into();
 
-
-    println!("Grid squares = {}, all squares = {}", input.count_all_grid_squares(), input.count_all_squares());
-
+    println!(
+        "Grid squares = {}, all squares = {}",
+        input.count_all_grid_squares(),
+        input.count_all_squares()
+    );
 
     Ok(())
 }

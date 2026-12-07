@@ -3,8 +3,10 @@ use advent_of_code_2026::read_input;
 fn main() -> anyhow::Result<()> {
     let input = read_input("day2")?;
 
-    let program = input.into_iter().next().expect("Input file should contain a single line");
-
+    let program = input
+        .into_iter()
+        .next()
+        .expect("Input file should contain a single line");
 
     let (last_wp, final_dist) = program.chars().fold((0, 0), |(wp, distance), next| {
         let index = match next {

@@ -1,8 +1,8 @@
 use std::env;
 use std::fs::File;
 use std::io;
-use std::io::BufReader;
 use std::io::BufRead;
+use std::io::BufReader;
 
 pub fn read_input(name: &str) -> io::Result<Vec<String>> {
     let args: Vec<String> = env::args().collect();
